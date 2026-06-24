@@ -1,0 +1,128 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(
+    135deg,
+    #ff4e50,
+    #fc913a,
+    #7b61ff,
+    #00c9ff
+    );
+    background-size:300% 300%;
+    animation:gradientMove 10s infinite alternate;
+}
+
+@keyframes gradientMove{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+.container{
+    text-align:center;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+
+h1{
+    color:white;
+    margin-bottom:20px;
+}
+
+.scoreboard{
+    display:flex;
+    justify-content:space-around;
+    color:white;
+    margin-bottom:15px;
+    font-size:1.2rem;
+}
+
+#status{
+    color:white;
+    margin-bottom:20px;
+    font-size:1.2rem;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,120px);
+    gap:10px;
+}
+
+.cell{
+    width:120px;
+    height:120px;
+    background:rgba(255,255,255,0.15);
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:3rem;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cell:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.25);
+}
+
+.cell.x{
+    color:#00ffcc;
+    animation:pop .3s ease;
+}
+
+.cell.o{
+    color:#ffde59;
+    animation:pop .3s ease;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0);
+    }
+    to{
+        transform:scale(1);
+    }
+}
+
+#restart{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#00ffcc;
+    color:#111;
+    font-weight:bold;
+    transition:.3s;
+}
+
+#restart:hover{
+    transform:scale(1.08);
+}
+
+@media(max-width:500px){
+
+    .board{
+        grid-template-columns:repeat(3,90px);
+    }
+
+    .cell{
+        width:90px;
+        height:90px;
+    }
+}
